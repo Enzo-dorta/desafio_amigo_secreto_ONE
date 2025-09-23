@@ -1,8 +1,19 @@
 let amigos = [];
 
+function adicionarAmigo() {
+    let amigo = document.getElementById("amigo").value;
+    
+    if (amigo) {
+        amigos.push(amigo);
+        listarAmigos();
+        document.getElementById("amigo").value = "";
+    }
+    else{alert("Por favor, insira um nome.");}
+}
+
 function listarAmigos() {
     let lista = document.getElementById('listaAmigos');
-    lista.innerHTML = ""
+    lista.innerHTML = "";
     for (let i = 0; i < amigos.length; i++) {
         let li = document.createElement("li");
         li.textContent = amigos[i];
@@ -10,29 +21,14 @@ function listarAmigos() {
     }
 }
 
-function adicionarAmigo() {
-    let amigo = document.getElementById('amigo').value;
-    if (amigo) {
-        amigos.push(amigo);
-        amigo.value = '';
-        lista.innerHTML = "";
-        listarAmigos();
-    }
-    alert("Por favor, insira um nome.");
-
-}
-
 function sortearAmigo() {
     let resultado = document.getElementById('resultado');
-    resultado.innerHTML = ""
+
     if(amigos === 0){
-        let li = document.createElement("li");
-        li.textContent = "A lista de amigos esta vazia!";
+        alert("A lista esta vazia!");
     }
-
-    amigoSortido = Math.floor(Math.random() * amigos.lenght);
-    AmigoSecreto = amigos[amigoSortido];
-
-    let li = document.createElement("li");
-    li.textContent = `O seu amigo secreto: ${AmigoSecreto.value}`;
+    ordemsortida = Math.floor(Math.random() * amigos.length);
+    AmigoSecreto = amigos[ordemsortida];
+    
+    resultado.innerHTML = "O seu amigo secreto:" + AmigoSecreto;
 }
